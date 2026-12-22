@@ -1,0 +1,20 @@
+chprompt demo
+cd /
+pwd
+cd /usr
+cd -
+sleep 5 &
+sleep 6 &
+jobs
+echo hello | wc -c
+ls /no-such-directory |& wc -l
+alias count='wc -l'
+echo one | count
+alias
+unalias count
+echo saved > /tmp/smash_demo.txt
+echo again >> /tmp/smash_demo.txt
+cat /tmp/smash_demo.txt
+rm /tmp/smash_demo.txt
+fg 9
+quit

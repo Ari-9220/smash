@@ -1,0 +1,11 @@
+smash> demo> demo> /
+demo> demo> demo> demo> demo> [1] sleep 5 &
+[2] sleep 6 &
+demo> 6
+demo> 1
+demo> demo> 1
+demo> count='wc -l'
+demo> demo> demo> demo> saved
+again
+demo> demo> smash error: fg: job-id 9 does not exist
+demo> 
