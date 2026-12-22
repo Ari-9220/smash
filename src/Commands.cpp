@@ -101,7 +101,7 @@ BuiltInCommand::BuiltInCommand(const char *cmd_line, SmallShell* shell) : Comman
 
 //BUILT-IN COMMAND NO. 1 ----------------------------------------------------------/
 ChangePromptCommand::ChangePromptCommand(const char *cmd_line, SmallShell* shell) : BuiltInCommand(cmd_line, shell) {
-    char* args[20];  
+    char* args[COMMAND_MAX_ARGS + 2];
     int num_args = _parseCommandLine(cmd_line, args);  
     if (num_args >= 2) {
         this->m_new_prompt = strdup(args[1]);
@@ -155,7 +155,7 @@ ChangeDirCommand::ChangeDirCommand(const char *cmd_line, SmallShell* shell)
 ChangeDirCommand::~ChangeDirCommand() {}
 
 void ChangeDirCommand::execute() {
-    char* args[20];
+    char* args[COMMAND_MAX_ARGS + 2];
     int num_args = _parseCommandLine(m_cmd_line, args);
     if (num_args > 2) {
         cerr << "smash error: cd: too many arguments" << endl;
@@ -202,7 +202,7 @@ ForegroundCommand::ForegroundCommand(const char *cmd_line, SmallShell* shell)
     : BuiltInCommand(cmd_line, shell) {}
 
 void ForegroundCommand::execute() {
-    char* args[20];
+    char* args[COMMAND_MAX_ARGS + 2];
     int num_args = _parseCommandLine(m_cmd_line, args);
     int job_id = -1;
     string cmd;
@@ -258,7 +258,7 @@ QuitCommand::QuitCommand(const char *cmd_line, SmallShell* shell)
     : BuiltInCommand(cmd_line, shell) {}
 
 void QuitCommand::execute() {
-    char* args[20];
+    char* args[COMMAND_MAX_ARGS + 2];
     int num_args = _parseCommandLine(m_cmd_line, args);
     if (num_args > 1 && strcmp(args[1], "kill") == 0) {
         m_shell->getJobsList()->killAllJobs();
@@ -274,7 +274,7 @@ KillCommand::KillCommand(const char *cmd_line, SmallShell* shell)
     : BuiltInCommand(cmd_line, shell) {}
 
 void KillCommand::execute() {
-    char* args[20];
+    char* args[COMMAND_MAX_ARGS + 2];
     int num_args = _parseCommandLine(m_cmd_line, args);
     int signum = 0;
     int job_id = -1;
@@ -388,7 +388,7 @@ UnAliasCommand::UnAliasCommand(const char *cmd_line, SmallShell* shell)
     : BuiltInCommand(cmd_line, shell) {}
 
 void UnAliasCommand::execute() {
-    char* args[20];
+    char* args[COMMAND_MAX_ARGS + 2];
     int num_args = _parseCommandLine(m_cmd_line, args);
     if (num_args < 2) {
         cerr << "smash error: unalias: not enough arguments" << endl;
@@ -414,7 +414,7 @@ UnSetEnvCommand::UnSetEnvCommand(const char *cmd_line, SmallShell* shell)
 
 
 void UnSetEnvCommand::execute() {
-    char* args[20];
+    char* args[COMMAND_MAX_ARGS + 2];
     int num_args = _parseCommandLine(m_cmd_line, args);
     if (num_args < 2) {
         cerr << "smash error: unsetenv: not enough arguments" << endl;
@@ -602,7 +602,7 @@ void ExternalCommand::execute() {
                 exit(1);
             }
         } else {
-            char* args[COMMAND_MAX_ARGS + 1];
+            char* args[COMMAND_MAX_ARGS + 2];
             int num_args = _parseCommandLine(clean_cmd, args);
             if (execvp(args[0], args) == -1) {
                 perror("smash error: execvp failed");
@@ -752,7 +752,7 @@ void DiskUsageCommand::execute() {
     if (is_background) {
         _removeBackgroundSign(clean_cmd);
     }
-    char* args[COMMAND_MAX_ARGS + 1];
+    char* args[COMMAND_MAX_ARGS + 2];
     int num_args = _parseCommandLine(clean_cmd, args);
     if (num_args > 2) {
         cerr << "smash error: du: too many arguments" << endl;
@@ -929,7 +929,7 @@ Command *SmallShell::CreateCommand(const char *cmd_line, int alias_depth) {
     for (string word; words >> word;) {
         num_words++;
     }
-    if (num_words >= COMMAND_MAX_ARGS) {
+    if (num_words > COMMAND_MAX_ARGS + 1) { // the command name and its arguments
         cerr << "smash error: too many arguments" << endl;
         return nullptr;
     }

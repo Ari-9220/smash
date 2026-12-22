@@ -37,7 +37,7 @@ Requires Linux and g++.
 ## Limitations
 
 - Quotes are not parsed, except when defining an alias.
-- A command can have up to 200 characters and 19 words.
+- A command can have up to 200 characters and 20 arguments.
 - Pipelines and redirected commands always run in the foreground, and Ctrl+C does not stop a running pipeline.
 - Interactive programs that read from the terminal, such as `vim`, are not supported, because the shell does not hand terminal control to its children.
 
